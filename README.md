@@ -15,7 +15,7 @@ final readonly class Emanuele
 
     /** @var list<string> */
     public array $stack = [
-        'PHP 8.5', 'Laravel 13', 'Inertia', 'Svelte 5', 'Vue',
+        'PHP 8.5', 'Laravel 13', 'Inertia', 'Svelte 5', 'Vue', 'React',
         'PostgreSQL + pgvector', 'Redis', 'AWS',
     ];
 
@@ -23,7 +23,7 @@ final readonly class Emanuele
     public array $ecosystem = ['Horizon', 'Reverb', 'Cashier', 'Pest', 'PHPStan / Larastan'];
 
     /** @var list<string> */
-    public array $ai = ['NeuronAI', 'AWS Bedrock', 'RAG', 'MCP'];
+    public array $ai = ['NeuronAI', 'AWS Bedrock', 'RegoloAI', 'RAG', 'MCP'];
 
     public function philosophy(): string
     {
