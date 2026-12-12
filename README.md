@@ -1,51 +1,47 @@
 # Hi, I'm Emanuele 👋
 
-**Full-Stack Developer** · Laravel, Svelte & AI agents · Sicily, Italy
+**Full-Stack Developer** · Rust, Laravel & AI agents · Sicily, Italy
 
-I build SaaS platforms with Laravel and take them to production on my own, from the first idea to the deploy on AWS. Queues, realtime, subscriptions and AI copilots are my everyday toolbox. The rest of the time I draw, read way too much, grow bonsai and tinker with 3D printers.
+I build SaaS platforms and take them to production on my own, from the first idea to the deploy. Lately that means Rust: I'm rewriting the products I work on with [Laravel for Rust](https://laravel.com/rust/docs), keeping Laravel's way of working and gaining a compiler that catches what tests miss. Most of the code is written in pair with Claude Code: I decide what to build and why, the agent writes, and CI decides whether it ships.
 
-```php
-<?php
+```rust
+pub struct Emanuele {
+    role: &'static str,
+    stack: &'static [&'static str],
+    ai: &'static [&'static str],
+}
 
-declare(strict_types=1);
+impl Emanuele {
+    pub const NOW: Self = Self {
+        role: "Full-Stack Developer @ Sellouter",
+        stack: &[
+            "Rust", "Laravel for Rust", "Laravel 13", "Inertia 3", "React 19",
+            "TypeScript", "Tailwind 4", "PostgreSQL + pgvector", "Redis", "AWS",
+        ],
+        ai: &["Claude on Amazon Bedrock", "Claude Code", "NeuronAI", "RAG", "MCP"],
+    };
 
-final readonly class Emanuele
-{
-    public string $role = 'Full-Stack Developer @ Sellouter';
-
-    /** @var list<string> */
-    public array $stack = [
-        'PHP 8.5', 'Laravel 13', 'Inertia', 'Svelte 5', 'Vue', 'React',
-        'PostgreSQL + pgvector', 'Redis', 'AWS',
-    ];
-
-    /** @var list<string> */
-    public array $ecosystem = ['Horizon', 'Reverb', 'Cashier', 'Pest', 'PHPStan / Larastan'];
-
-    /** @var list<string> */
-    public array $ai = ['NeuronAI', 'AWS Bedrock', 'RegoloAI', 'RAG', 'MCP'];
-
-    public function philosophy(): string
-    {
-        return 'Simple beats clever. Typed, tested, shipped.';
+    pub fn philosophy(&self) -> &'static str {
+        "Models propose, code disposes. Typed, tested, shipped."
     }
 }
 ```
 
 ## What I'm building
 
-- **An analytics platform for Amazon sellers**: vendor catalogue and margins, advertising and targeting, scheduled reports, subscriptions, and an AI copilot that answers in streaming.
-- **Agentic apps with NeuronAI on AWS Bedrock**: RAG on pgvector, voice and vision input, human escalation, 2FA and passkeys.
+- **Quadran, rewritten in Rust**: analytics for Amazon sellers and vendors. Orders, fees, advertising and stock are synced on schedule and kept for two years, with row-level security for every customer's data.
+- **Argo**, a personal experiment: a team of AI agents researches the crypto market and proposes trades. A risk engine written in Rust, with hard limits set at compile time, decides what goes through. The models never touch the exchange.
+- **Agentic apps with NeuronAI on AWS Bedrock**: RAG on pgvector, voice and vision input, human escalation.
 - **A B2B procurement platform** for large electrical contractors: credit-line purchasing, shipping and e-invoicing automation.
 
 Most of my work lives in private repositories, so this page shows only a small part of it.
 
-## How I work
+## How we work, the agent and I
 
-- `declare(strict_types=1)` everywhere, full typing, PHPStan at a high level.
-- Pest for tests, Pint for style, CI on every push.
-- Business logic in Actions, thin controllers, no premature abstractions.
-- Laravel's own primitives first, packages only when they earn their place.
+- The rules live in the repository (`AGENTS.md` and the README), not in my head, so every session starts from them.
+- Work is tracked in issues (Why / What / Done when), on git-flow: feature branch → `staging` → `main`.
+- Done means green: `cargo fmt`, `clippy -D warnings`, tests, type check, lint and build.
+- I review every change before it's committed. The agent proposes, I decide.
 
 ## Off the keyboard
 
